@@ -1,0 +1,135 @@
+﻿<Page x:Class="BurgerEmperor.Pages.BasketPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BurgerEmperor.Pages" xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      mc:Ignorable="d" 
+      d:DesignHeight="1020"
+      d:DesignWidth="1920"
+      Title="BasketPage">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2*"></RowDefinition>
+            <RowDefinition Height="9*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <materialDesign:PackIcon Opacity="0.5" x:Name="PacBack" MouseLeave="PacBack_MouseLeave" MouseEnter="PacBack_MouseEnter" Kind="KeyboardBackspace" Width="100" Height="70" Margin="20 60 0 0" Foreground="WhiteSmoke" MouseLeftButtonDown="PackIcon_MouseLeftButtonDown" />
+        <Label FontSize="50" FontWeight="Medium" Margin="140 60 0 0" Foreground="WhiteSmoke">Заказ</Label>
+        <Grid Grid.Row="1" x:Name="GrMain">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <ListView  x:Name="LvMain" ItemsSource="{Binding CheckClass}" ScrollViewer.VerticalScrollBarVisibility="Hidden" Height="700" VerticalAlignment="Top" >
+                <ListView.ItemTemplate >
+                    <DataTemplate >
+                        <StackPanel Orientation="Horizontal" Height="180" x:Name="StMain">
+                            <Image Source="{Binding bitmapimg}" Width="250" Height="160" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20" />
+                            <StackPanel Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="20" x:Name="StInfo">
+                                <TextBlock Text="{Binding NameProduct}" FontSize="30" Foreground="WhiteSmoke" Width="500" />
+                                <TextBlock Text="{Binding PriceProduct, StringFormat={}{0} ₽}" FontSize="30" Foreground="WhiteSmoke" />
+                            </StackPanel>
+                            <TextBlock Width="100" Height="50" FontSize="28" Foreground="WhiteSmoke" Margin="530,0,0,0" x:Name="TbSpecPrice" Text="{Binding SpecPrice,StringFormat={}{0} ₽}"></TextBlock>
+                            <StackPanel Orientation="Horizontal" x:Name="StCount" Margin="60 0 0 0">
+                                <TextBox x:Name="TbCount" Width="250" Height="50" materialDesign:ValidationAssist.UsePopup="True" HorizontalContentAlignment="Center" FontSize="27" Foreground="WhiteSmoke" IsReadOnly="True" Text="{Binding Count}"></TextBox>
+                                <Button Width="45" Height="40" FontSize="22" FontWeight="Medium" Foreground="WhiteSmoke" Margin="20 0 0 0" Background="Transparent" x:Name="BtPluc" Click="BtPluc_Click">+</Button>
+                                <Button Width="45" Height="40" FontSize="24" FontWeight="Medium" Foreground="WhiteSmoke" Margin="10 0 0 0" Background="Transparent" x:Name="BtMinuc" Click="BtMinuc_Click">-</Button>
+                            </StackPanel>
+                            <materialDesign:PackIcon MouseLeave="PacBack_MouseLeave" MouseEnter="PacBack_MouseEnter" Kind="Close" VerticalAlignment="Top" Margin="-55 10 0 0" Width="80" Height="26" Opacity="0.4" Foreground="WhiteSmoke" x:Name="PiDelete" MouseLeftButtonDown="PiDelete_MouseLeftButtonDown"/>
+                            <Line X1="0" Y1="0" X2="1920" Margin="-1920 0 0 0" Y2="0" Stroke="#444343" StrokeThickness="1" VerticalAlignment="Bottom" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="{x:Type ListViewItem}">
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ListViewItem}">
+                                    <ContentPresenter />
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListView.ItemContainerStyle>
+            </ListView>
+            <StackPanel Orientation="Horizontal" Grid.Row="1" x:Name="StpointsDeb" Visibility="Hidden" Margin="0 10 0 0">
+                <ToggleButton Width="60" Height="30" Background="#4a4a4a" BorderBrush="Gray" BorderThickness="1" x:Name="ToBPoints" Click="ToBPoints_Click">
+                    <ToggleButton.Template>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Grid>
+                                <Border x:Name="SwitchBackground" CornerRadius="15" Background="{TemplateBinding Background}" />
+                                <Ellipse x:Name="SwitchThumb" Width="26" Height="26" Fill="White" Margin="2" HorizontalAlignment="Left">
+                                    <Ellipse.RenderTransform>
+                                        <TranslateTransform x:Name="SwitchThumbTransform" X="0" />
+                                    </Ellipse.RenderTransform>
+                                </Ellipse>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <!-- Анимация смещения переключателя -->
+                                                <DoubleAnimation Storyboard.TargetName="SwitchThumbTransform"
+                                                 Storyboard.TargetProperty="X"
+                                                 From="0" To="30" Duration="0:0:0.2"/>
+                                                <!-- Анимация смены цвета фона на зелёный -->
+                                                <ColorAnimation Storyboard.TargetName="SwitchBackground"
+                                                Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                To="#068479"
+                                                Duration="0:0:0.2"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <!-- Обратная анимация смещения -->
+                                                <DoubleAnimation Storyboard.TargetName="SwitchThumbTransform"
+                                                 Storyboard.TargetProperty="X"
+                                                 From="30" To="0" Duration="0:0:0.2"/>
+                                                <!-- Обратная анимация цвета фона на светло-серый -->
+                                                <ColorAnimation Storyboard.TargetName="SwitchBackground"
+                                                Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                To="#4a4a4a"
+                                                Duration="0:0:0.2"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </ToggleButton.Template>
+                </ToggleButton>
+                <Label x:Name="LbPoints" VerticalAlignment="Center" FontSize="16" Margin="10 0 0 0" Foreground="WhiteSmoke"></Label>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" VerticalAlignment="Bottom" Height="130" Background="#3e3e3e">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="9*"></ColumnDefinition>
+                <ColumnDefinition Width="151*"/>
+                <ColumnDefinition Width="160*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <TextBlock VerticalAlignment="Top" Margin="20 20 0 0" Foreground="WhiteSmoke" FontSize="32" FontWeight="Medium" x:Name="TbCountPosition" Grid.ColumnSpan="2">Кол-во позиций:</TextBlock>
+            <TextBlock Grid.Column="2" VerticalAlignment="Top" Margin="490,20,0,0" Foreground="WhiteSmoke" FontSize="32" FontWeight="Medium" HorizontalAlignment="Left" x:Name="TbCost"></TextBlock>
+            <Button x:Name="BtPayment" Click="BtPayment_Click" Background="#068479"  Grid.ColumnSpan="3" VerticalAlignment="Bottom" Height="50" Width="2000" Foreground="WhiteSmoke" FontSize="34"  HorizontalContentAlignment="Center" Margin="-50,0,-30,0">ОПЛАТИТЬ</Button>
+        </Grid>
+        <Border Width="550" Height="400" Grid.RowSpan="2" CornerRadius="10" BorderThickness="10" BorderBrush="#009688" x:Name="GrCheck" Visibility="Hidden" >
+            <Grid Background="#009688">
+                <Grid.RowDefinitions>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                <Label FontSize="60" Height="80" VerticalAlignment="Top" HorizontalContentAlignment="Center" FontWeight="Bold" Foreground="WhiteSmoke">Хотите чек?</Label>
+                <TextBox Grid.Row="1" materialDesign:HintAssist.Hint="Введите почту" Foreground="WhiteSmoke" FontSize="27" Width="750" Margin="10 0 0 0" Height="45" x:Name="TbMail" materialDesign:HintAssist.HelperText="Helper text longer than error" ></TextBox>
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Height="50" Margin="0 50 0 0">
+                    <Button Background="#FF6F61" x:Name="BtCancel" Click="BtCancel_Click" FontSize="18" Foreground="WhiteSmoke" FontWeight="Bold" Height="40" Margin="75,0,0,0" Width="140">Нет,спасибо</Button>
+                    <Button Background="#FF6F61" x:Name="BtMail" Click="BtMail_Click" Foreground="WhiteSmoke" FontSize="18" Height="40" FontWeight="Bold"  Margin="100,0,0,0" Width="140">Ввести</Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

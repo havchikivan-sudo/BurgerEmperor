@@ -1,0 +1,37 @@
+﻿<Window x:Class="BurgerEmperor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:local="clr-namespace:BurgerEmperor"
+        Style="{StaticResource MaterialDesignWindow}"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800" WindowState="Maximized" WindowStyle="None"> 
+    <Grid>
+        
+        <Frame x:Name="FrMain" NavigationUIVisibility="Hidden"  Panel.ZIndex="1"></Frame>
+        <Grid Width="870" Height="840" x:Name="GrPhone" Opacity="0.3" Margin="30 -20 0 0">
+            <Grid.Background>
+                <RadialGradientBrush>
+                    <GradientStop />
+                    <GradientStop />
+                    <GradientStop />
+                </RadialGradientBrush>
+            </Grid.Background>
+        </Grid>
+     
+        <Ellipse x:Name="ElAnim" Panel.ZIndex="0"  Stroke="Transparent" StrokeThickness="2" Width="400" Height="400" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0 0 0 40" Opacity="0.4">
+            <Ellipse.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#4B0082" Offset="0.0" />
+                    <!-- Индиго -->
+                    <GradientStop Color="#6A5ACD" Offset="0.7" x:Name="LightShade"/>
+                    <!-- Темно-синий -->
+                    <GradientStop Color="#8A2BE2" Offset="0.3" x:Name="BlacktShade"/>
+                    <!-- Синий с фиолетовым оттенком -->
+                </LinearGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+    </Grid>
+</Window>

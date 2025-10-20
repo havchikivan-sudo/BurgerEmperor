@@ -1,0 +1,176 @@
+﻿<Page x:Class="BurgerEmperor.Pages.MenuPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:local="clr-namespace:BurgerEmperor.Pages" xmlns:sys="clr-namespace:System;assembly=netstandard"
+      mc:Ignorable="d" 
+     d:DesignHeight="1020"
+     d:DesignWidth="1920"
+      Title="MenuPage" Loaded="Page_Loaded">
+
+    <Grid >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.8*"></RowDefinition>
+            <RowDefinition Height="10*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"></ColumnDefinition>
+            <ColumnDefinition Width="8*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <materialDesign:PackIcon Panel.ZIndex="2" Grid.Column="1" Kind="AccountCircle" Width="80" Height="100" HorizontalAlignment="Right" Margin="0 -5 20 0"  x:Name="IAccount"  MouseEnter="IAccount_MouseEnter">
+    
+            <materialDesign:PackIcon.ContextMenu>
+                <ContextMenu>
+                    
+                </ContextMenu>
+            </materialDesign:PackIcon.ContextMenu>
+        </materialDesign:PackIcon>
+
+            <Grid Grid.ColumnSpan="2" Background="#fab942" Panel.ZIndex="1">
+
+        </Grid>
+        <TextBox  x:Name="Tblink" TextChanged="Tblink_TextChanged_1"  materialDesign:HintAssist.Hint="Найти:" FontSize="24" FontWeight="Thin"  Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" Width="540" Height="70" Margin="0 40 90 0" VerticalAlignment="Top" Foreground="#F5F5DC">
+            
+        </TextBox>
+        <materialDesign:PackIcon  Kind="Microphone" Grid.Row="1" Grid.Column="1" Width="100" Height="50" HorizontalAlignment="Right" Margin="0 65 0 0" MouseLeftButtonDown="PaIMicro_MouseLeftButtonDown"  x:Name="PaIMicro" />
+        <Grid Background="#332B28" Panel.ZIndex="1" Grid.RowSpan="3" HorizontalAlignment="Left" Width="90" x:Name="GrMenu" MouseEnter="GrMenu_MouseEnter" MouseLeave="GrMenu_MouseLeave" >
+            <Label HorizontalContentAlignment="Center" FontSize="25"  Foreground="#F5F5DC" FontWeight="Bold">Меню</Label>
+            <ListView ScrollViewer.HorizontalScrollBarVisibility="Hidden" x:Name="LvMenu" SelectionChanged="LvMenu_SelectionChanged" Panel.ZIndex="3">
+                <ListViewItem Margin="0 30 0 0" Height="110" MouseEnter="ListViewItem_MouseEnter" MouseLeave="ListViewItem_MouseLeave">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Foreground="#F5F5DC" Kind="CreationOutline" Width="65" Height="55" Margin="5 0 0 0" Opacity="0.4"/>
+                        <Label Height="55" VerticalAlignment="Bottom" FontWeight="Thin" Foreground="#F5F5DC" FontSize="27" Width="245" VerticalContentAlignment="Bottom" HorizontalContentAlignment="Left" Margin="20 0 0 0"  x:Name="LbNow" Visibility="Collapsed">Новинки</Label>
+                    </StackPanel>
+                </ListViewItem>
+                <ListViewItem Margin="0 0 0 0" Height="110" MouseEnter="ListViewItem_MouseEnter" MouseLeave="ListViewItem_MouseLeave">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon  Foreground="#F5F5DC" Kind="TableSettings" Width="60" Height="55" Margin="5 0 0 0" Opacity="0.4" />
+                        <Label Height="55" VerticalAlignment="Bottom" FontWeight="Thin"  VerticalContentAlignment="Bottom" Foreground="#F5F5DC" FontSize="25" Width="245" HorizontalContentAlignment="Left" Margin="20 0 0 0" x:Name="LbSetCouples" Visibility="Collapsed">Только в Доставке</Label>
+                    </StackPanel>
+                </ListViewItem>
+                <ListViewItem Margin="0 0 0 0" Height="110" MouseEnter="ListViewItem_MouseEnter" MouseLeave="ListViewItem_MouseLeave">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Foreground="#F5F5DC" Kind="PackageVariantClosed" Width="60" Height="55" Margin="5 0 0 0" Opacity="0.4" />
+                        <Label Height="55" VerticalAlignment="Bottom" FontWeight="Thin" VerticalContentAlignment="Bottom" Foreground="#F5F5DC" FontSize="25" Width="245" HorizontalContentAlignment="Left" Margin="20 0 0 0" x:Name="LbSuperBox" Visibility="Collapsed" >Комбо</Label>
+                    </StackPanel>
+                </ListViewItem>
+                <ListViewItem Margin="0 0 0 0" Height="110" MouseEnter="ListViewItem_MouseEnter" MouseLeave="ListViewItem_MouseLeave">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="PackageVariant" Foreground="#F5F5DC"  Width="60" Height="55" Margin="5 0 0 0" Opacity="0.4"  />
+                        <Label Height="55" VerticalAlignment="Bottom" FontWeight="Thin" VerticalContentAlignment="Bottom" Foreground="#F5F5DC" FontSize="25" Width="245" HorizontalContentAlignment="Left" Margin="20 0 0 0" x:Name="LbPopular" Visibility="Collapsed" >Продукты Hello Kitty</Label>
+                    </StackPanel>
+                </ListViewItem>
+                <ListViewItem Margin="0 0 0 0" Height="110" MouseEnter="ListViewItem_MouseEnter" MouseLeave="ListViewItem_MouseLeave">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Foreground="#F5F5DC" Kind="HeartOutline" Width="60" Height="55" Margin="5 0 0 0" Opacity="0.4" />
+                        <Label Height="55" VerticalAlignment="Bottom" FontWeight="Thin" VerticalContentAlignment="Bottom" Foreground="#F5F5DC" FontSize="25" Width="245" HorizontalContentAlignment="Left" Margin="20 0 0 0" x:Name="LbDrinks" Visibility="Collapsed" >Сеты со стаканами</Label>
+                    </StackPanel>
+                </ListViewItem>
+                <ListViewItem Margin="0 0 0 0" Height="110" MouseEnter="ListViewItem_MouseEnter" MouseLeave="ListViewItem_MouseLeave">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Foreground="#F5F5DC" Kind="GlassPintOutline" Width="60" Height="55" Margin="5 0 0 0" Opacity="0.4" />
+                        <Label Height="55" VerticalAlignment="Bottom" FontWeight="Thin" VerticalContentAlignment="Bottom" Foreground="#F5F5DC" FontSize="25" Width="245" HorizontalContentAlignment="Left" Margin="20 0 0 0" x:Name="LbComboLunch" Visibility="Collapsed" >Сеты и пары</Label>
+                    </StackPanel>
+                </ListViewItem>
+                <ListViewItem Margin="0 0 0 0" Height="110" MouseEnter="ListViewItem_MouseEnter" MouseLeave="ListViewItem_MouseLeave">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Foreground="#F5F5DC" Kind="FoodForkDrink" Width="60" Height="55" Margin="5 0 0 0" Opacity="0.4" />
+                        <Label Height="55" VerticalAlignment="Bottom" FontWeight="Thin" VerticalContentAlignment="Bottom" Foreground="#F5F5DC" FontSize="25" Width="255" HorizontalContentAlignment="Left" Margin="20 0 0 0" x:Name="LbBurgerRoll" Visibility="Collapsed" >Бургеры и роллы</Label>
+                    </StackPanel>
+                </ListViewItem>
+            </ListView>
+        </Grid>
+        <ScrollViewer Grid.ColumnSpan="2" Grid.Row="1" VerticalScrollBarVisibility="Hidden" Width="1150" HorizontalAlignment="Left" Margin="100 0 0 0">
+            <ItemsControl x:Name="IcMain" ItemsSource="{Binding Products}" Width="1150" HorizontalAlignment="Left" Margin="0 0 0 0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border CornerRadius="10" BorderBrush="#D2B48C" BorderThickness="10" Background="White" Margin="40 50 0 0">
+                            <Grid x:Name="GrNav" MouseLeftButtonDown="GrNav_MouseLeftButtonDown" MouseEnter="GrNav_MouseEnter" MouseLeave="GrNav_MouseLeave"  Background="#D2B48C" Width="320" Height="460">
+                                <StackPanel>
+                                    <Image Width="290" Height="310" Margin="0 10 0 0" Source="{Binding bitmapimg}"/>
+                                    <TextBlock TextAlignment="Center" TextWrapping="Wrap" Margin="10 10 0 0" HorizontalAlignment="Center"  FontSize="20" Height="50" Width="300"  Text="{Binding Name}"  Foreground="#F5F5DC" FontWeight="Medium"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0 10 0 0" Height="40" VerticalAlignment="Bottom" >
+                                        <TextBlock  Margin="10 10 0 0" Height="40" FontSize="18" FontWeight="Bold"  Foreground="#FF7F4D" Text="{Binding NameCategory}"/>
+                                        <TextBlock Margin="5 10 0 0" Height="40" FontSize="18"   FontWeight="Bold" Foreground="#FF7F4D" Text="{Binding UnitMeasurementCategory}"/>
+                                    </StackPanel>
+                                    <TextBlock  Margin="10 -10 0 0" HorizontalAlignment="Left" FontSize="24" Width="120" Height="30" Text="{Binding Price,StringFormat={}{0} ₽}" x:Name="LbPrice"  Foreground="WhiteSmoke"  FontWeight="Medium"></TextBlock>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Width="400" Height="500" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0 0 600 100" x:Name="StLoad" Visibility="Visible">
+            <Label HorizontalContentAlignment="Center" FontSize="25" FontWeight="Thin"  Foreground="#F5F5DC">Пожалуйста подождите</Label>
+            <materialDesign:Card Padding="100" Margin="0 30 0 0" Width="400" Height="300" Background="Transparent">
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <ProgressBar 
+            IsIndeterminate="True" 
+            Style="{StaticResource MaterialDesignCircularProgressBar}" 
+            Value="40" 
+            Width="150" 
+            Height="150" />
+                </Grid>
+            </materialDesign:Card>
+        </StackPanel>
+        <Border   Panel.ZIndex="1" x:Name="BrCard" Grid.Row="1" Grid.ColumnSpan="2" VerticalAlignment="Center" HorizontalAlignment="Center"  Height="100" Width="480" Margin="0 0 200 0" BorderThickness="7" CornerRadius="17" BorderBrush="#FFB27F"  Visibility="Collapsed">
+            <Grid Background="#D2B48C" >
+                <StackPanel>
+                    <Image Width="450" Height="380" Margin="0 20 0 0"  x:Name="ImCard"/>
+                    <TextBlock x:Name="TbName" TextAlignment="Center" TextWrapping="Wrap" Margin="10 30 0 0" HorizontalAlignment="Center"  FontSize="24" Height="80" Width="500"  Text="{Binding Name}"  Foreground="#F5F5DC" FontWeight="Medium"/>
+                    <StackPanel Orientation="Horizontal" Margin="0 30 0 0">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0 20 0 0" Height="55" VerticalAlignment="Bottom" >
+                                <TextBlock x:Name="TbCount"  Margin="20 -40 0 0" Height="70" FontSize="24" FontWeight="Heavy"  Foreground="#FF7F4D" Text="{Binding IdCategoryNavigation.Name}"/>
+                                <TextBlock x:Name="TbUnit" Margin="5 -35 0 0" Height="70" FontSize="24"   FontWeight="Heavy" Foreground="#FF7F4D" Text="{Binding IdCategoryNavigation.UnitMeasurement}"/>
+                            </StackPanel>
+                            <TextBlock x:Name="TbPrice"  Margin="20 -50 0 0" HorizontalAlignment="Left" FontSize="24" Width="500" Height="40" Text="{Binding Price,StringFormat={}{0} ₽}"   Foreground="WhiteSmoke"  FontWeight="Medium"></TextBlock>
+                        </StackPanel>
+                        <Border CornerRadius="10" Background="#FF7F4D" BorderBrush="#FF7F4D">
+                            <Button x:Name="BtAddPosition" Click="BtAddPosition_Click" Margin="-310 0 0 0" Background="#FF7F4D" Height="40" Foreground="#F5F5DC" FontSize="24" FontWeight="SemiBold" Width="160">ДОБАВИТЬ</Button>
+                        </Border>
+                    </StackPanel>
+                    
+                </StackPanel>
+            </Grid>
+        </Border>
+        <Grid Grid.RowSpan="2" Grid.ColumnSpan="2" Panel.ZIndex="0" Background="#606060" Opacity="0.4" x:Name="GrGround" Visibility="Collapsed" MouseLeftButtonDown="GrGround_MouseLeftButtonDown"></Grid>
+        <Canvas Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0 100 100 0" Width="400" Height="400">
+            <!-- Пунктирные линии -->
+            <Line X1="0" Y1="0" X2="400" Y2="0" Stroke="#969696" StrokeThickness="5" StrokeDashArray="4,2"/>
+            <Line X1="400" Y1="0" X2="400" Y2="400" Stroke="#969696" StrokeThickness="5" StrokeDashArray="4,2"/>
+            <Line X1="400" Y1="400" X2="0" Y2="400" Stroke="#969696" StrokeThickness="5" StrokeDashArray="4,2"/>
+                <Line X1="0" Y1="400" X2="0" Y2="0" Stroke="#969696" StrokeThickness="5" StrokeDashArray="4,2"/>
+
+            <!-- StackPanel -->
+            <StackPanel Margin="80 70 0 0">
+                <Label x:Name="LbBasket" HorizontalContentAlignment="Center" FontSize="24" FontWeight="Medium" Foreground="#F5F5DC" Opacity="0.5" MouseEnter="ListViewItem_MouseEnter" MouseLeave="ListViewItem_MouseLeave">В КОРЗИНУ</Label>
+                <materialDesign:PackIcon MouseLeftButtonDown="PackIcon_MouseLeftButtonDown" Foreground="#F5F5DC" Kind="DeleteOutline" Width="250" Height="200" HorizontalAlignment="Center" Opacity="0.5" MouseEnter="ListViewItem_MouseEnter" MouseLeave="ListViewItem_MouseLeave"/>
+                <Label x:Name="LbPositionCheck" FontSize="40" FontWeight="Heavy" HorizontalContentAlignment="Center" Width="100" Margin="140 -70 0 0" Opacity="0.5"></Label>
+            </StackPanel>
+            <StackPanel Margin="20 300 0 0" Height="100" Orientation="Horizontal" x:Name="StAddCheck" Visibility="Collapsed">
+                <Label Height="50" FontSize="26" Margin="0 20 0 0" Foreground="#F5F5DC" Opacity="0.7" x:Name="LbTotalCost">Итоговая стоимость:</Label>
+                <TextBlock Margin="10 41 0 0" FontSize="26" Foreground="#F5F5DC" x:Name="TbTotalCost" Opacity="0.7"></TextBlock>
+            </StackPanel>
+        </Canvas>
+        <Grid Panel.ZIndex="2" Grid.RowSpan="2" Grid.ColumnSpan="2" Width="1920" Margin="-3100 -700 0 0" Height="357" Background="#FFFDD0" x:Name="GrTop" Visibility="Collapsed" >
+            <TextBlock HorizontalAlignment="Right" FontSize="80" VerticalAlignment="Center" TextAlignment="Left" FontWeight="Bold" Foreground="Black" Width="1000"  Margin="0 0 500 0" Text="BURGER"></TextBlock>
+
+        </Grid>
+        <Grid Panel.ZIndex="2" Grid.Row="1"  Grid.ColumnSpan="2" Width="1920" Height="360" Margin="1720 -40 0 0" Background="#D88A5D" x:Name="GrCenter" Visibility="Collapsed">
+            <TextBlock HorizontalAlignment="Center" FontSize="80" VerticalAlignment="Center" FontWeight="Bold"  Foreground="#FFB6C1" Width="1000" Text="(❤️ ω ❤️)🍔"></TextBlock>
+        </Grid>
+        <Grid Grid.Row="1" Width="1920"  Grid.ColumnSpan="2" Margin="-3100 630 0 0" Height="357" Background="#A3D3C0" x:Name="GrDown" Visibility="Collapsed">
+            <TextBlock HorizontalAlignment="Right" FontSize="80" VerticalAlignment="Center"   FontWeight="Bold"  Foreground="#FFFFE0" Width="1000" Margin="500 20 0 0" Text="EMPEROR"></TextBlock>
+        </Grid>
+
+    </Grid>
+</Page>

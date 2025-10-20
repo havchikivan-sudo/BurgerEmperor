@@ -1,0 +1,74 @@
+﻿<Page x:Class="BurgerEmperor.Pages.OrderHistoryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BurgerEmperor.Pages" xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      mc:Ignorable="d" 
+      d:DesignHeight="1020" d:DesignWidth="1920"
+      Title="OrderHistoryPage">
+
+    <Grid>
+        <Label HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="50" Foreground="LightGray" FontWeight="Thin" x:Name="LbEmpty" Visibility="Hidden">Здесь пока ничего нет</Label>
+        <materialDesign:PackIcon Opacity="0.5" x:Name="PacBack" Panel.ZIndex="1"  Kind="KeyboardBackspace" Width="100" Height="70" Margin="20 20 0 0" Foreground="WhiteSmoke" MouseLeave="PacBack_MouseLeave" MouseEnter="PacBack_MouseEnter"  MouseLeftButtonDown="PacBack_MouseLeftButtonDown"/>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Panel.ZIndex="0" HorizontalScrollBarVisibility="Disabled" Width="1920">
+            <ItemsControl x:Name="IcMain" ItemsSource="{Binding OrderHistoryClass}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Vertical" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#D2B48C" CornerRadius="8" Margin="40 100 0 0" Padding="15" Width="1800" Height="Auto" HorizontalAlignment="Left">
+                            <StackPanel>
+                                <!-- Номер заказа и дата-->
+                                <StackPanel Orientation="Horizontal" Margin="0 0 0 10">
+                                    <Label FontSize="35" Foreground="WhiteSmoke" Content="Номер заказа:" FontWeight="Bold"/>
+                                    <Label FontSize="35" Foreground="WhiteSmoke" Margin="10,0,0,0" Content="{Binding OrderNumber}" />
+                                    <Label Margin="1340,0,0,0" FontSize="22" Foreground="WhiteSmoke" Content="{Binding Date}"></Label>
+                                </StackPanel>
+                                
+                                <!-- Список продуктов в заказе -->
+                                <ItemsControl x:Name="IChild" ItemsSource="{Binding Products}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0 5 0 5">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <!-- ширина по содержимому для картинки -->
+                                                    <ColumnDefinition Width="*"/>
+                                                    <!-- название занимает всё оставшееся место -->
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <!-- количество * цена по ширине текста -->
+                                                </Grid.ColumnDefinitions>
+
+                                                <!-- Картинка продукта -->
+                                                <Image Grid.Column="0" Width="220" Height="140" Source="{Binding Image}" VerticalAlignment="Center"/>
+
+                                                <!-- Название продукта -->
+                                                <TextBlock Foreground="#F5F5DC" Grid.Column="1" FontSize="26" Margin="10,0,0,0" VerticalAlignment="Center"
+                           Text="{Binding NameProduct}" TextWrapping="Wrap"/>
+
+                                                <!-- Количество * цена с отступом слева -->
+                                                <TextBlock Grid.Column="2" Foreground="#FAFAF0" FontSize="26" Margin="20,0,100,0" VerticalAlignment="Center"
+                           Text="{Binding CountMultPrice}" TextAlignment="Left"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <!-- Итого -->
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,-20,0,0">
+                                    <Label Foreground="WhiteSmoke" FontSize="24" FontWeight="Bold">Итого:</Label>
+                                    <Label Foreground="WhiteSmoke" FontSize="24" FontWeight="Bold" Margin="10,0,0,0" Content="{Binding TotalCost}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>

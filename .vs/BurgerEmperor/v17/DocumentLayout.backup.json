@@ -1,0 +1,83 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\\u0418\u0432\u0430\u043D\\Desktop\\BurgerEmperor\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{53E732F3-9E83-4574-9576-E936ED3E7F4A}|BurgerEmperor\\BurgerEmperor.csproj|c:\\users\\\u0438\u0432\u0430\u043D\\desktop\\burgeremperor\\burgeremperor\\pages\\menupage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{53E732F3-9E83-4574-9576-E936ED3E7F4A}|BurgerEmperor\\BurgerEmperor.csproj|solutionrelative:burgeremperor\\pages\\menupage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{53E732F3-9E83-4574-9576-E936ED3E7F4A}|BurgerEmperor\\BurgerEmperor.csproj|c:\\users\\\u0438\u0432\u0430\u043D\\desktop\\burgeremperor\\burgeremperor\\pages\\menupage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{53E732F3-9E83-4574-9576-E936ED3E7F4A}|BurgerEmperor\\BurgerEmperor.csproj|solutionrelative:burgeremperor\\pages\\menupage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{53E732F3-9E83-4574-9576-E936ED3E7F4A}|BurgerEmperor\\BurgerEmperor.csproj|c:\\users\\\u0438\u0432\u0430\u043D\\desktop\\burgeremperor\\burgeremperor\\pages\\basketpage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{53E732F3-9E83-4574-9576-E936ED3E7F4A}|BurgerEmperor\\BurgerEmperor.csproj|solutionrelative:burgeremperor\\pages\\basketpage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 234,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MenuPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\\u0418\u0432\u0430\u043D\\Desktop\\BurgerEmperor\\BurgerEmperor\\Pages\\MenuPage.xaml.cs",
+              "RelativeDocumentMoniker": "BurgerEmperor\\Pages\\MenuPage.xaml.cs",
+              "ToolTip": "C:\\Users\\\u0418\u0432\u0430\u043D\\Desktop\\BurgerEmperor\\BurgerEmperor\\Pages\\MenuPage.xaml.cs*",
+              "RelativeToolTip": "BurgerEmperor\\Pages\\MenuPage.xaml.cs*",
+              "ViewState": "AgIAAGMEAAAAAAAAAAAUwKEEAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-27T17:15:17.193Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MenuPage.xaml",
+              "DocumentMoniker": "C:\\Users\\\u0418\u0432\u0430\u043D\\Desktop\\BurgerEmperor\\BurgerEmperor\\Pages\\MenuPage.xaml",
+              "RelativeDocumentMoniker": "BurgerEmperor\\Pages\\MenuPage.xaml",
+              "ToolTip": "C:\\Users\\\u0418\u0432\u0430\u043D\\Desktop\\BurgerEmperor\\BurgerEmperor\\Pages\\MenuPage.xaml",
+              "RelativeToolTip": "BurgerEmperor\\Pages\\MenuPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-09-30T11:36:27.074Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BasketPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\\u0418\u0432\u0430\u043D\\Desktop\\BurgerEmperor\\BurgerEmperor\\Pages\\BasketPage.xaml.cs",
+              "RelativeDocumentMoniker": "BurgerEmperor\\Pages\\BasketPage.xaml.cs",
+              "ToolTip": "C:\\Users\\\u0418\u0432\u0430\u043D\\Desktop\\BurgerEmperor\\BurgerEmperor\\Pages\\BasketPage.xaml.cs",
+              "RelativeToolTip": "BurgerEmperor\\Pages\\BasketPage.xaml.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAUwDQAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-27T17:38:38.197Z"
+            }
+          ]
+        },
+        {
+          "DockedHeight": 34,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
